@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emergency Hotline App</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#eff6ff',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8'
+              }
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+      .card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+      .card:hover { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(0,0,0,0.12); }
+      .btn { transition: all 0.2s ease; }
+      .btn:hover { transform: translateY(-2px); }
+    </style>
+  </head>
+  <body class="min-h-screen bg-gray-50">
+    
+    <header class="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/90 backdrop-blur shadow-sm">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between px-3 sm:px-4 py-3">
+        <a href="#" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+         <div class="grid h-9 w-9 place-items-center rounded-xl bg-green-900 text-white font-bold shadow-md">EH</div class="hidden xs:inline text-base sm:text-lg font-semibold tracking-tight" >Emergency Hotline
+          <span class="hidden xs:inline text-base sm:text-lg font-semibold tracking-tight">Emergency Hotline</span>
+        </a>
+        <div class="flex items-center gap-2 sm:gap-4 md:gap-5">
+          <div class="flex items-center gap-1 sm:gap-2 rounded-full border border-pink-200 bg-pink-50 px-2 sm:px-3 py-1 text-pink-700 text-xs sm:text-sm shadow-sm">
+            <span>💗</span>
+            <span class="font-medium hidden sm:inline">Hearts:</span>
+            <span id="heartCount" class="font-semibold">0</span>
+          </div>
+          <div class="flex items-center gap-1 sm:gap-2 rounded-full border border-amber-200 bg-amber-50 px-2 sm:px-3 py-1 text-amber-700 text-xs sm:text-sm shadow-sm">
+            <span>🪙</span>
+            <span class="font-medium hidden sm:inline">Coins:</span>
+            <span id="coinCount" class="font-semibold">100</span>
+          </div>
+          <div class="flex items-center gap-1 sm:gap-2 rounded-full border border-sky-200 bg-sky-50 px-2 sm:px-3 py-1 text-sky-700 text-xs sm:text-sm shadow-sm">
+            <span>📋</span>
+            <span class="font-medium hidden sm:inline">Copies:</span>
+            <span id="copyCount" class="font-semibold">0</span>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    
+    <section id="hero" class="relative w-full bg-gradient-to-tr from-green-900 via-green-800 to-green-700 text-white">
+      <div class="mx-auto flex max-w-4xl flex-col items-center justify-center px-4 py-12 sm:py-20 lg:py-28 text-center">
+        <div class="mb-6 grid h-16 w-16 sm:h-20 sm:w-20 place-items-center rounded-2xl bg-white/20 text-2xl sm:text-3xl font-bold shadow-lg animate-pulse">
+          EH
+        </div>
+        <h1 class="mb-3 text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight drop-shadow-lg">
+          Fast & Reliable Emergency Access
+        </h1>
+        <p class="max-w-2xl text-sm sm:text-base md:text-lg opacity-90">
+          Call essential hotlines instantly, copy numbers on the go, and keep your history organized.
+        </p>
+      </div>
+    </section>
+
+    
+    <main class="mx-auto max-w-6xl px-3 sm:px-4 py-8 sm:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+       
+        <section id="cardSection" class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+         
+          <div class="card rounded-2xl bg-white shadow-md p-4 flex flex-col justify-between" data-service="Child Helpline" data-number="1098">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="h-10 w-10 grid place-items-center rounded-xl bg-purple-100 text-purple-600 font-bold">👶</div>
+              <div>
+                <h3 class="font-semibold text-gray-800 text-sm">Child Helpline</h3>
+                <p class="text-xs text-gray-500">Child Protection</p>
+              </div>
+            </div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="font-mono text-gray-700">1098</span>
+              <span class="rounded-full bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-600">Support</span>
+            </div>
+            <div class="mt-auto flex items-center justify-between">
+              <button class="heart-btn text-pink-500">💗</button>
+              <div class="flex gap-2">
+                <button class="copy-btn btn bg-sky-500 px-2 py-1 text-xs text-white rounded">📋 Copy</button>
+                <button class="call-btn btn bg-emerald-500 px-2 py-1 text-xs text-white rounded">📞 Call</button>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="card rounded-2xl bg-white shadow-md p-4 flex flex-col justify-between" data-service="Women Helpline" data-number="1091">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="h-10 w-10 grid place-items-center rounded-xl bg-pink-100 text-pink-600 font-bold">👩</div>
+              <div>
+                <h3 class="font-semibold text-gray-800 text-sm">Women Helpline</h3>
+                <p class="text-xs text-gray-500">Women Safety</p>
+              </div>
+            </div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="font-mono text-gray-700">1091</span>
+              <span class="rounded-full bg-pink-100 px-2 py-0.5 text-xs font-medium text-pink-600">Safety</span>
+            </div>
+            <div class="mt-auto flex items-center justify-between">
+              <button class="heart-btn text-pink-500">💗</button>
+              <div class="flex gap-2">
+                <button class="copy-btn btn bg-sky-500 px-2 py-1 text-xs text-white rounded">📋 Copy</button>
+                <button class="call-btn btn bg-emerald-500 px-2 py-1 text-xs text-white rounded">📞 Call</button>
+              </div>
+            </div>
+          </div>
+
+         
+          <div class="card rounded-2xl bg-white shadow-md p-4 flex flex-col justify-between" data-service="Road Accident Helpline" data-number="1073">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="h-10 w-10 grid place-items-center rounded-xl bg-orange-100 text-orange-600 font-bold">🚗</div>
+              <div>
+                <h3 class="font-semibold text-gray-800 text-sm">Road Accident Helpline</h3>
+                <p class="text-xs text-gray-500">Accident</p>
+              </div>
+            </div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="font-mono text-gray-700">1073</span>
+              <span class="rounded-full bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-600">Transport</span>
+            </div>
+            <div class="mt-auto flex items-center justify-between">
+              <button class="heart-btn text-pink-500">💗</button>
+              <div class="flex gap-2">
+                <button class="copy-btn btn bg-sky-500 px-2 py-1 text-xs text-white rounded">📋 Copy</button>
+                <button class="call-btn btn bg-emerald-500 px-2 py-1 text-xs text-white rounded">📞 Call</button>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="card rounded-2xl bg-white shadow-md p-4 flex flex-col justify-between" data-service="Railway Enquiry" data-number="139">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="h-10 w-10 grid place-items-center rounded-xl bg-indigo-100 text-indigo-600 font-bold">🚆</div>
+              <div>
+                <h3 class="font-semibold text-gray-800 text-sm">Railway Enquiry</h3>
+                <p class="text-xs text-gray-500">Railway</p>
+              </div>
+            </div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="font-mono text-gray-700">139</span>
+              <span class="rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-600">Info</span>
+            </div>
+            <div class="mt-auto flex items-center justify-between">
+              <button class="heart-btn text-pink-500">💗</button>
+              <div class="flex gap-2">
+                <button class="copy-btn btn bg-sky-500 px-2 py-1 text-xs text-white rounded">📋 Copy</button>
+                <button class="call-btn btn bg-emerald-500 px-2 py-1 text-xs text-white rounded">📞 Call</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card rounded-2xl bg-white shadow-md p-4 flex flex-col justify-between" data-service="Railway Enquiry" data-number="139">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="h-10 w-10 grid place-items-center rounded-xl bg-indigo-100 text-indigo-600 font-bold">🚆</div>
+              <div>
+                <h3 class="font-semibold text-gray-800 text-sm">Railway Enquiry</h3>
+                <p class="text-xs text-gray-500">Railway</p>
+              </div>
+            </div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="font-mono text-gray-700">139</span>
+              <span class="rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-600">Info</span>
+            </div>
+            <div class="mt-auto flex items-center justify-between">
+              <button class="heart-btn text-pink-500">💗</button>
+              <div class="flex gap-2">
+                <button class="copy-btn btn bg-sky-500 px-2 py-1 text-xs text-white rounded">📋 Copy</button>
+                <button class="call-btn btn bg-emerald-500 px-2 py-1 text-xs text-white rounded">📞 Call</button>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="card rounded-2xl bg-white shadow-md p-4 flex flex-col justify-between" data-service="Covid Helpline" data-number="1075">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="h-10 w-10 grid place-items-center rounded-xl bg-teal-100 text-teal-600 font-bold">🦠</div>
+              <div>
+                <h3 class="font-semibold text-gray-800 text-sm">Covid Helpline</h3>
+                <p class="text-xs text-gray-500">Health</p>
+              </div>
+            </div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="font-mono text-gray-700">1075</span>
+              <span class="rounded-full bg-teal-100 px-2 py-0.5 text-xs font-medium text-teal-600">Medical</span>
+            </div>
+            <div class="mt-auto flex items-center justify-between">
+              <button class="heart-btn text-pink-500">💗</button>
+              <div class="flex gap-2">
+                <button class="copy-btn btn bg-sky-500 px-2 py-1 text-xs text-white rounded">📋 Copy</button>
+                <button class="call-btn btn bg-emerald-500 px-2 py-1 text-xs text-white rounded">📞 Call</button>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        
+        <section id="historySection" class="bg-white rounded-2xl shadow-md p-4 sm:p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-3 sm:mb-4">
+            <h2 class="flex items-center gap-2 font-semibold text-gray-700 text-sm sm:text-base">📜 Call History</h2>
+            <button id="clearHistory" class="btn rounded-lg bg-red-500 px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm font-medium text-white shadow hover:bg-red-600">Clear</button>
+          </div>
+          <ul id="historyList" class="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-700"></ul>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const state = { hearts: 0, coins: 100, copies: 0, history: [] };
+
+      function syncNavbar() {
+        document.getElementById('heartCount').textContent = state.hearts;
+        document.getElementById('coinCount').textContent = state.coins;
+        document.getElementById('copyCount').textContent = state.copies;
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('.heart-btn')) {
+          state.hearts++;
+          syncNavbar();
+        }
+        if (e.target.closest('.copy-btn')) {
+          const card = e.target.closest('.card');
+          const number = card.getAttribute('data-number');
+          navigator.clipboard.writeText(number).then(() => {
+            alert(`Copied number: ${number}`);
+            state.copies++;
+            syncNavbar();
+          });
+        }
+        if (e.target.closest('.call-btn')) {
+          const card = e.target.closest('.card');
+          const service = card.getAttribute('data-service');
+          const number = card.getAttribute('data-number');
+          if (state.coins < 20) {
+            alert('Not enough coins to make this call.');
+            return;
+          }
+          state.coins -= 20;
+          syncNavbar();
+          const time = new Date().toLocaleTimeString();
+          alert(`Calling ${service} at ${number}`);
+          state.history.push({ service, number, time });
+          renderHistory();
+        }
+        if (e.target.closest('#clearHistory')) {
+          state.history = [];
+          renderHistory();
+        }
+      });
+
+      function renderHistory() {
+        const list = document.getElementById('historyList');
+        list.innerHTML = '';
+        state.history.forEach(entry => {
+          const li = document.createElement('li');
+          li.className = "rounded-lg bg-gray-50 px-3 py-2 shadow-sm hover:bg-gray-100 transition";
+          li.textContent = `${entry.service} (${entry.number}) — ${entry.time}`;
+          list.appendChild(li);
+        });
+      }
+
+      syncNavbar();
+    </script>
+  </body>
+</html>
+
+
